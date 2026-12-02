@@ -1,0 +1,30 @@
+% ==========================================================
+% Power BI subsection for main.tex
+% Paste this in place of the line:
+%   \todo{Add the third dashboard screenshot and its description when it is available.}
+% Copy the four PNG files from this folder into figs/ first.
+% Replace [Your Name] with the presenter's name.
+% ==========================================================
+
+\subsection{Power BI Dashboard: Model Reliability and Drivers}
+The third dashboard, built in Power BI by [Your Name], explains the machine-learning results for a non-technical reader. While the Tableau dashboard shows where and when complaints take longer and the Streamlit application lets users explore models and make a prediction, this dashboard answers three questions in order: can resolution time be predicted at filing time, how reliable is a single prediction, and what drives it? It uses the 245,352 final-test requests filed between December 2025 and October 2026 (one request with no recorded borough is excluded) with the predicted and actual closure times of the validation-selected model, XGBoost, and the runner-up, Gradient Boosting. The four pages are shown in Fig.~\ref{fig:powerbi-dashboard}. Each page has a plain-language ``What this means'' box, and Model, Borough and Heat-season slicers are synchronised across pages.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.49\textwidth]{figs/fig15_model_performance.png}\hfill
+\includegraphics[width=0.49\textwidth]{figs/fig16_prediction_errors.png}\\[4pt]
+\includegraphics[width=0.49\textwidth]{figs/fig17_error_breakdown.png}\hfill
+\includegraphics[width=0.49\textwidth]{figs/fig18_key_drivers.png}
+\caption{Power BI dashboard presenting the machine-learning results for XGBoost on the final-test period. (a) Model Performance: final-test MAE of every model against the filing-time median baselines. (b) Prediction Errors: share of predictions within 12 and 24 hours, predicted versus actual hours and error by actual-duration band. (c) Error Breakdown: average error by borough, filing month and citywide workload. (d) Key Drivers: permutation importance of the 27 inputs grouped into five themes.}
+\label{fig:powerbi-dashboard}
+\end{figure*}
+
+\textbf{Model Performance.} The first page reports the final-test MAE of XGBoost (26.3~h) beside the filing-month median baseline (25.3~h). The improvement card therefore shows $-3.6\%$, and a bar chart places every fitted model and baseline on the same scale. The page states that XGBoost was chosen on validation MAE (19.22~h), where it was 7.6\% better than the best baseline, and that Random Forest's slightly lower final-test MAE was not used for selection because choosing on the test set would leak it into the decision.
+
+\textbf{Prediction Errors.} The second page shows how useful one prediction is. Sixty percent of XGBoost predictions fall within 24~h of the actual closure time and 33\% within 12~h. A predicted-versus-actual scatter plot and a comparison by duration band show that predictions are compressed toward the middle: requests closed within a day are over-predicted (13~h actual versus 30~h predicted), while three-to-seven-day requests are under-predicted (98~h versus 38~h). On average the model predicts 17.0~h shorter than the actual wait.
+
+\textbf{Error Breakdown.} The third page shows where and when predictions are least reliable. Error is lowest in the Bronx (20.2~h) and highest in Queens (34.2~h) and Brooklyn (33.4~h). A borough-by-month heat map shows the largest errors in February 2026 (34.6~h) and January 2026 (30.4~h), and error rises to 30.2~h when citywide workload is high.
+
+\textbf{Key Drivers.} The fourth page uses permutation importance, shown with plain-English input names. Building history and city or borough workload together account for about 55\% of the model's reliance. The strongest single inputs are citywide requests filed before the complaint and the building's complaints in the past year, while complaint wording and exact location add little. A SHAP view is available as a toggle; it ranks high-cardinality inputs such as street name higher because it sums many small effects, so permutation importance is used for the main interpretation.
+
+This dashboard supports decision-making by showing both what the model can and cannot do. Because the model does not beat the filing-month baseline on later requests, HPD should not rely on the predicted closure time alone. However, the drivers and error patterns point to where attention is most needed: buildings with repeated complaints, in high-workload winter weeks and in Queens and Brooklyn, are where waits run longest and predictions are least certain.

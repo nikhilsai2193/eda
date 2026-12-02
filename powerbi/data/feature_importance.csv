@@ -1,0 +1,163 @@
+model,method,feature,importance,importance_std,feature_group,rank,top_15,share_of_total_pct
+Gradient Boosting,"SHAP (mean |value|, log-hours)",Extra complaint details,0.0,,Complaint details,26,Other,0.0
+Gradient Boosting,"SHAP (mean |value|, log-hours)",Borough,0.043084,,Location,11,Top 15,4.665011
+Gradient Boosting,"SHAP (mean |value|, log-hours)",Building complaint level,0.152973,,Building history,1,Top 15,16.563646
+Gradient Boosting,"SHAP (mean |value|, log-hours)","Building's complaints, past year",0.057442,,Building history,8,Top 15,6.219714
+Gradient Boosting,"SHAP (mean |value|, log-hours)",Building's earlier complaints that day,0.003806,,Building history,19,Other,0.412091
+Gradient Boosting,"SHAP (mean |value|, log-hours)",Citywide requests before filing,0.053065,,City and borough workload,9,Top 15,5.745776
+Gradient Boosting,"SHAP (mean |value|, log-hours)",Community board,0.021659,,Location,14,Top 15,2.345175
+Gradient Boosting,"SHAP (mean |value|, log-hours)",Council district,0.040387,,Location,12,Top 15,4.373053
+Gradient Boosting,"SHAP (mean |value|, log-hours)",Hour filed,0.000403,,Time and calendar,23,Other,0.043643
+Gradient Boosting,"SHAP (mean |value|, log-hours)",Month filed,0.071691,,Time and calendar,4,Top 15,7.762534
+Gradient Boosting,"SHAP (mean |value|, log-hours)",Day of week,0.000883,,Time and calendar,22,Other,0.095635
+Gradient Boosting,"SHAP (mean |value|, log-hours)",Year filed,0.000195,,Time and calendar,25,Other,0.021093
+Gradient Boosting,"SHAP (mean |value|, log-hours)",Heating season or not,0.081559,,Time and calendar,2,Top 15,8.83099
+Gradient Boosting,"SHAP (mean |value|, log-hours)",Hour filed (cosine),0.016428,,Time and calendar,16,Other,1.778784
+Gradient Boosting,"SHAP (mean |value|, log-hours)",Hour filed (sine),0.069146,,Time and calendar,5,Top 15,7.487014
+Gradient Boosting,"SHAP (mean |value|, log-hours)",ZIP code,0.081093,,Location,3,Top 15,8.780589
+Gradient Boosting,"SHAP (mean |value|, log-hours)",Latitude,0.063754,,Location,6,Top 15,6.903182
+Gradient Boosting,"SHAP (mean |value|, log-hours)",Longitude,0.003206,,Location,20,Other,0.347188
+Gradient Boosting,"SHAP (mean |value|, log-hours)",Month filed (cosine),0.000229,,Time and calendar,24,Other,0.024846
+Gradient Boosting,"SHAP (mean |value|, log-hours)",Month filed (sine),0.004254,,Time and calendar,18,Other,0.46057
+Gradient Boosting,"SHAP (mean |value|, log-hours)",How it was reported,0.001446,,Complaint details,21,Other,0.156567
+Gradient Boosting,"SHAP (mean |value|, log-hours)",Police precinct,0.014981,,Location,17,Other,1.622109
+Gradient Boosting,"SHAP (mean |value|, log-hours)",Problem type,0.022346,,Complaint details,13,Top 15,2.419626
+Gradient Boosting,"SHAP (mean |value|, log-hours)",Season,0.058523,,Time and calendar,7,Top 15,6.336713
+Gradient Boosting,"SHAP (mean |value|, log-hours)",Street name,0.0,,Location,27,Other,0.0
+Gradient Boosting,"SHAP (mean |value|, log-hours)",Day of week (cosine),0.043887,,Time and calendar,10,Top 15,4.751977
+Gradient Boosting,"SHAP (mean |value|, log-hours)",Day of week (sine),0.017109,,Time and calendar,15,Top 15,1.852474
+LightGBM,"SHAP (mean |value|, log-hours)",Extra complaint details,0.004335,,Complaint details,20,Other,0.51574
+LightGBM,"SHAP (mean |value|, log-hours)",Borough,0.052497,,Location,7,Top 15,6.246327
+LightGBM,"SHAP (mean |value|, log-hours)",Building complaint level,0.000105,,Building history,27,Other,0.012509
+LightGBM,"SHAP (mean |value|, log-hours)","Building's complaints, past year",0.094575,,Building history,3,Top 15,11.252864
+LightGBM,"SHAP (mean |value|, log-hours)",Building's earlier complaints that day,0.05465,,Building history,6,Top 15,6.502473
+LightGBM,"SHAP (mean |value|, log-hours)",Citywide requests before filing,0.110138,,City and borough workload,1,Top 15,13.104574
+LightGBM,"SHAP (mean |value|, log-hours)",Community board,0.001521,,Location,26,Other,0.180933
+LightGBM,"SHAP (mean |value|, log-hours)",Council district,0.00241,,Location,23,Other,0.2867
+LightGBM,"SHAP (mean |value|, log-hours)",Hour filed,0.032992,,Time and calendar,11,Top 15,3.925481
+LightGBM,"SHAP (mean |value|, log-hours)",Month filed,0.018795,,Time and calendar,15,Top 15,2.236267
+LightGBM,"SHAP (mean |value|, log-hours)",Day of week,0.061233,,Time and calendar,5,Top 15,7.285729
+LightGBM,"SHAP (mean |value|, log-hours)",Year filed,0.09605,,Time and calendar,2,Top 15,11.428356
+LightGBM,"SHAP (mean |value|, log-hours)",Heating season or not,0.009236,,Time and calendar,18,Other,1.098946
+LightGBM,"SHAP (mean |value|, log-hours)",Hour filed (cosine),0.021952,,Time and calendar,14,Top 15,2.611969
+LightGBM,"SHAP (mean |value|, log-hours)",Hour filed (sine),0.002949,,Time and calendar,22,Other,0.350941
+LightGBM,"SHAP (mean |value|, log-hours)",ZIP code,0.022983,,Location,13,Top 15,2.734562
+LightGBM,"SHAP (mean |value|, log-hours)",Latitude,0.002073,,Location,25,Other,0.246638
+LightGBM,"SHAP (mean |value|, log-hours)",Longitude,0.002409,,Location,24,Other,0.286662
+LightGBM,"SHAP (mean |value|, log-hours)",Month filed (cosine),0.041752,,Time and calendar,8,Top 15,4.967785
+LightGBM,"SHAP (mean |value|, log-hours)",Month filed (sine),0.011406,,Time and calendar,16,Other,1.357173
+LightGBM,"SHAP (mean |value|, log-hours)",How it was reported,0.00618,,Complaint details,19,Other,0.735286
+LightGBM,"SHAP (mean |value|, log-hours)",Police precinct,0.009583,,Location,17,Other,1.140266
+LightGBM,"SHAP (mean |value|, log-hours)",Problem type,0.039114,,Complaint details,9,Top 15,4.653866
+LightGBM,"SHAP (mean |value|, log-hours)",Season,0.080218,,Time and calendar,4,Top 15,9.544642
+LightGBM,"SHAP (mean |value|, log-hours)",Street name,0.004172,,Location,21,Other,0.496425
+LightGBM,"SHAP (mean |value|, log-hours)",Day of week (cosine),0.033484,,Time and calendar,10,Top 15,3.984029
+LightGBM,"SHAP (mean |value|, log-hours)",Day of week (sine),0.023641,,Time and calendar,12,Top 15,2.812857
+XGBoost,"SHAP (mean |value|, log-hours)",Extra complaint details,0.143164,,Complaint details,3,Top 15,5.771259
+XGBoost,"SHAP (mean |value|, log-hours)",Borough,0.093293,,Location,7,Top 15,3.76086
+XGBoost,"SHAP (mean |value|, log-hours)",Building complaint level,0.077161,,Building history,10,Top 15,3.110517
+XGBoost,"SHAP (mean |value|, log-hours)","Building's complaints, past year",0.102676,,Building history,6,Top 15,4.139098
+XGBoost,"SHAP (mean |value|, log-hours)",Building's earlier complaints that day,0.102988,,Building history,5,Top 15,4.151653
+XGBoost,"SHAP (mean |value|, log-hours)",Citywide requests before filing,0.081676,,City and borough workload,9,Top 15,3.292544
+XGBoost,"SHAP (mean |value|, log-hours)",Community board,0.065236,,Location,11,Top 15,2.629814
+XGBoost,"SHAP (mean |value|, log-hours)",Council district,0.053057,,Location,12,Top 15,2.138825
+XGBoost,"SHAP (mean |value|, log-hours)",Hour filed,0.024953,,Time and calendar,18,Other,1.005892
+XGBoost,"SHAP (mean |value|, log-hours)",Month filed,0.018695,,Time and calendar,21,Other,0.753622
+XGBoost,"SHAP (mean |value|, log-hours)",Day of week,0.02498,,Time and calendar,17,Other,1.007
+XGBoost,"SHAP (mean |value|, log-hours)",Year filed,0.089707,,Time and calendar,8,Top 15,3.616298
+XGBoost,"SHAP (mean |value|, log-hours)",Heating season or not,0.025413,,Time and calendar,16,Other,1.024465
+XGBoost,"SHAP (mean |value|, log-hours)",Hour filed (cosine),0.048635,,Time and calendar,13,Top 15,1.960599
+XGBoost,"SHAP (mean |value|, log-hours)",Hour filed (sine),0.015199,,Time and calendar,23,Other,0.612702
+XGBoost,"SHAP (mean |value|, log-hours)",ZIP code,0.140328,,Location,4,Top 15,5.656936
+XGBoost,"SHAP (mean |value|, log-hours)",Latitude,0.010284,,Location,26,Other,0.414587
+XGBoost,"SHAP (mean |value|, log-hours)",Longitude,0.016778,,Location,22,Other,0.676345
+XGBoost,"SHAP (mean |value|, log-hours)",Month filed (cosine),0.013327,,Time and calendar,24,Other,0.537252
+XGBoost,"SHAP (mean |value|, log-hours)",Month filed (sine),0.012306,,Time and calendar,25,Other,0.496084
+XGBoost,"SHAP (mean |value|, log-hours)",How it was reported,0.020385,,Complaint details,19,Other,0.821779
+XGBoost,"SHAP (mean |value|, log-hours)",Police precinct,0.045828,,Location,14,Top 15,1.847418
+XGBoost,"SHAP (mean |value|, log-hours)",Problem type,0.032097,,Complaint details,15,Top 15,1.293907
+XGBoost,"SHAP (mean |value|, log-hours)",Season,0.212621,,Time and calendar,2,Top 15,8.571213
+XGBoost,"SHAP (mean |value|, log-hours)",Street name,0.986651,,Location,1,Top 15,39.774061
+XGBoost,"SHAP (mean |value|, log-hours)",Day of week (cosine),0.004,,Time and calendar,27,Other,0.161232
+XGBoost,"SHAP (mean |value|, log-hours)",Day of week (sine),0.019201,,Time and calendar,20,Other,0.774039
+XGBoost,"Permutation (MAE increase, hours)",Citywide requests before filing,0.574181,0.041579,City and borough workload,1,Top 15,26.840972
+XGBoost,"Permutation (MAE increase, hours)","Building's complaints, past year",0.3409,0.028731,Building history,2,Top 15,15.935868
+XGBoost,"Permutation (MAE increase, hours)",Day of week,0.231284,0.012223,Time and calendar,3,Top 15,10.811735
+XGBoost,"Permutation (MAE increase, hours)",Building's earlier complaints that day,0.182314,0.024345,Building history,4,Top 15,8.522543
+XGBoost,"Permutation (MAE increase, hours)",Day of week (sine),0.121812,0.003551,Time and calendar,5,Top 15,5.694289
+XGBoost,"Permutation (MAE increase, hours)",Problem type,0.120843,0.008575,Complaint details,6,Top 15,5.649003
+XGBoost,"Permutation (MAE increase, hours)",Hour filed,0.106774,0.019095,Time and calendar,7,Top 15,4.991301
+XGBoost,"Permutation (MAE increase, hours)",Month filed,0.099071,0.007794,Time and calendar,8,Top 15,4.631236
+XGBoost,"Permutation (MAE increase, hours)",Month filed (cosine),0.082389,0.007981,Time and calendar,9,Top 15,3.851415
+XGBoost,"Permutation (MAE increase, hours)",Building complaint level,0.08124,0.017637,Building history,10,Top 15,3.797685
+XGBoost,"Permutation (MAE increase, hours)",Heating season or not,0.074479,0.002926,Time and calendar,11,Top 15,3.481641
+XGBoost,"Permutation (MAE increase, hours)",Hour filed (cosine),0.048288,0.002955,Time and calendar,12,Top 15,2.257314
+XGBoost,"Permutation (MAE increase, hours)",Month filed (sine),0.030297,0.004478,Time and calendar,13,Top 15,1.416271
+XGBoost,"Permutation (MAE increase, hours)",Borough,0.019673,0.045506,Location,14,Top 15,0.919659
+XGBoost,"Permutation (MAE increase, hours)",Extra complaint details,0.00802,0.011111,Complaint details,15,Top 15,0.37489
+XGBoost,"Permutation (MAE increase, hours)",Day of week (cosine),0.004714,0.003241,Time and calendar,16,Other,0.220378
+XGBoost,"Permutation (MAE increase, hours)",Hour filed (sine),0.003414,0.002383,Time and calendar,17,Other,0.159611
+XGBoost,"Permutation (MAE increase, hours)",Community board,0.003038,0.000795,Location,18,Other,0.142035
+XGBoost,"Permutation (MAE increase, hours)",How it was reported,0.002959,0.004468,Complaint details,19,Other,0.138338
+XGBoost,"Permutation (MAE increase, hours)",Police precinct,0.002779,0.000651,Location,20,Other,0.129887
+XGBoost,"Permutation (MAE increase, hours)",ZIP code,0.002279,0.001431,Location,21,Other,0.106547
+XGBoost,"Permutation (MAE increase, hours)",Latitude,0.000987,0.007432,Location,22,Other,0.046137
+XGBoost,"Permutation (MAE increase, hours)",Council district,0.000667,0.003374,Location,23,Other,0.031185
+XGBoost,"Permutation (MAE increase, hours)",Season,0.0,0.0,Time and calendar,24,Other,0.0
+XGBoost,"Permutation (MAE increase, hours)",Year filed,0.0,0.0,Time and calendar,25,Other,0.0
+XGBoost,"Permutation (MAE increase, hours)",Street name,-0.000609,0.001319,Location,26,Other,-0.02846
+XGBoost,"Permutation (MAE increase, hours)",Longitude,-0.002599,0.001093,Location,27,Other,-0.121479
+Gradient Boosting,"Permutation (MAE increase, hours)",Citywide requests before filing,0.402932,0.031281,City and borough workload,1,Top 15,24.707198
+Gradient Boosting,"Permutation (MAE increase, hours)","Building's complaints, past year",0.272517,0.024574,Building history,2,Top 15,16.710367
+Gradient Boosting,"Permutation (MAE increase, hours)",Day of week,0.170421,0.019258,Time and calendar,3,Top 15,10.449951
+Gradient Boosting,"Permutation (MAE increase, hours)",Building's earlier complaints that day,0.155209,0.028698,Building history,4,Top 15,9.517186
+Gradient Boosting,"Permutation (MAE increase, hours)",Day of week (sine),0.13527,0.004378,Time and calendar,5,Top 15,8.294563
+Gradient Boosting,"Permutation (MAE increase, hours)",Problem type,0.112393,0.014,Complaint details,6,Top 15,6.89179
+Gradient Boosting,"Permutation (MAE increase, hours)",Month filed (cosine),0.100021,0.01407,Time and calendar,7,Top 15,6.133118
+Gradient Boosting,"Permutation (MAE increase, hours)",Month filed,0.06782,0.01507,Time and calendar,8,Top 15,4.158601
+Gradient Boosting,"Permutation (MAE increase, hours)",Hour filed,0.054681,0.007544,Time and calendar,9,Top 15,3.352934
+Gradient Boosting,"Permutation (MAE increase, hours)",ZIP code,0.052949,0.012697,Location,10,Top 15,3.246728
+Gradient Boosting,"Permutation (MAE increase, hours)",Hour filed (cosine),0.035228,0.005709,Time and calendar,11,Top 15,2.160147
+Gradient Boosting,"Permutation (MAE increase, hours)",Day of week (cosine),0.032392,0.013983,Time and calendar,12,Top 15,1.98625
+Gradient Boosting,"Permutation (MAE increase, hours)",Heating season or not,0.030387,0.004231,Time and calendar,13,Top 15,1.863256
+Gradient Boosting,"Permutation (MAE increase, hours)",Month filed (sine),0.017926,0.003467,Time and calendar,14,Top 15,1.099175
+Gradient Boosting,"Permutation (MAE increase, hours)",Extra complaint details,0.006753,0.00606,Complaint details,15,Top 15,0.414113
+Gradient Boosting,"Permutation (MAE increase, hours)",Police precinct,0.001861,0.001018,Location,16,Other,0.114088
+Gradient Boosting,"Permutation (MAE increase, hours)",Street name,0.001639,0.026904,Location,17,Other,0.100483
+Gradient Boosting,"Permutation (MAE increase, hours)",Community board,0.000136,0.000222,Location,18,Other,0.008348
+Gradient Boosting,"Permutation (MAE increase, hours)",Season,0.0,0.0,Time and calendar,19,Other,0.0
+Gradient Boosting,"Permutation (MAE increase, hours)",Year filed,0.0,0.0,Time and calendar,20,Other,0.0
+Gradient Boosting,"Permutation (MAE increase, hours)",Longitude,0.0,0.0,Location,21,Other,0.0
+Gradient Boosting,"Permutation (MAE increase, hours)",Latitude,0.0,0.0,Location,22,Other,0.0
+Gradient Boosting,"Permutation (MAE increase, hours)",Building complaint level,-0.000161,0.002619,Building history,23,Other,-0.009847
+Gradient Boosting,"Permutation (MAE increase, hours)",How it was reported,-0.000721,0.000807,Complaint details,24,Other,-0.044203
+Gradient Boosting,"Permutation (MAE increase, hours)",Hour filed (sine),-0.002271,0.005008,Time and calendar,25,Other,-0.139266
+Gradient Boosting,"Permutation (MAE increase, hours)",Borough,-0.004587,0.001119,Location,26,Other,-0.281253
+Gradient Boosting,"Permutation (MAE increase, hours)",Council district,-0.011966,0.001944,Location,27,Other,-0.733727
+LightGBM,"Permutation (MAE increase, hours)",Citywide requests before filing,0.590817,0.04844,City and borough workload,1,Top 15,30.477184
+LightGBM,"Permutation (MAE increase, hours)","Building's complaints, past year",0.44547,0.029865,Building history,2,Top 15,22.979471
+LightGBM,"Permutation (MAE increase, hours)",Building's earlier complaints that day,0.208394,0.02339,Building history,3,Top 15,10.749984
+LightGBM,"Permutation (MAE increase, hours)",Day of week,0.160109,0.015766,Time and calendar,4,Top 15,8.259182
+LightGBM,"Permutation (MAE increase, hours)",Problem type,0.135114,0.015799,Complaint details,5,Top 15,6.969812
+LightGBM,"Permutation (MAE increase, hours)",Borough,0.086936,0.025423,Location,6,Top 15,4.484553
+LightGBM,"Permutation (MAE increase, hours)",Day of week (sine),0.08051,0.004897,Time and calendar,7,Top 15,4.153087
+LightGBM,"Permutation (MAE increase, hours)",Month filed (cosine),0.068292,0.010041,Time and calendar,8,Top 15,3.52282
+LightGBM,"Permutation (MAE increase, hours)",Hour filed,0.04682,0.012055,Time and calendar,9,Top 15,2.415178
+LightGBM,"Permutation (MAE increase, hours)",Hour filed (cosine),0.045102,0.010606,Time and calendar,10,Top 15,2.326568
+LightGBM,"Permutation (MAE increase, hours)",Heating season or not,0.04122,0.001154,Time and calendar,11,Top 15,2.126345
+LightGBM,"Permutation (MAE increase, hours)",Day of week (cosine),0.040661,0.015473,Time and calendar,12,Top 15,2.097505
+LightGBM,"Permutation (MAE increase, hours)",Month filed,0.025132,0.017839,Time and calendar,13,Top 15,1.29645
+LightGBM,"Permutation (MAE increase, hours)",Council district,0.02498,0.001693,Location,14,Top 15,1.288574
+LightGBM,"Permutation (MAE increase, hours)",Month filed (sine),0.018299,0.003047,Time and calendar,15,Top 15,0.943955
+LightGBM,"Permutation (MAE increase, hours)",Extra complaint details,0.011551,0.00964,Complaint details,16,Other,0.595831
+LightGBM,"Permutation (MAE increase, hours)",How it was reported,0.003616,0.008198,Complaint details,17,Other,0.186548
+LightGBM,"Permutation (MAE increase, hours)",Police precinct,0.000212,0.00263,Location,18,Other,0.01094
+LightGBM,"Permutation (MAE increase, hours)",Season,0.0,0.0,Time and calendar,19,Other,0.0
+LightGBM,"Permutation (MAE increase, hours)",Year filed,0.0,0.0,Time and calendar,20,Other,0.0
+LightGBM,"Permutation (MAE increase, hours)",Building complaint level,-0.000194,0.000333,Building history,21,Other,-0.010009
+LightGBM,"Permutation (MAE increase, hours)",Longitude,-0.001483,0.001169,Location,22,Other,-0.076504
+LightGBM,"Permutation (MAE increase, hours)",Street name,-0.00198,0.001928,Location,23,Other,-0.102131
+LightGBM,"Permutation (MAE increase, hours)",Community board,-0.00348,0.000754,Location,24,Other,-0.179505
+LightGBM,"Permutation (MAE increase, hours)",Hour filed (sine),-0.00553,0.005243,Time and calendar,25,Other,-0.285264
+LightGBM,"Permutation (MAE increase, hours)",Latitude,-0.02202,0.003016,Location,26,Other,-1.135911
+LightGBM,"Permutation (MAE increase, hours)",ZIP code,-0.059992,0.016365,Location,27,Other,-3.094665

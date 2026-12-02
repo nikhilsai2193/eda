@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "NYC311_ML_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b34ec376-daf6-6e89-7f46-99e619ac9e89"
+  }
+}

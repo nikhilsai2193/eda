@@ -1,0 +1,146 @@
+// DAX measures for the NYC 311 heating-complaint ML dashboard
+// Already inside NYC311_ML_Dashboard.pbip; this file is a readable copy and a fallback.
+// To add them to another model: DAX query view > paste > Run > click 'Update model' above DEFINE.
+//
+// Tables: requests (one row per test request), predictions (one row per request per model),
+// models (the two finalists; drives the Model slicer), scatter_sample, model_performance,
+// subgroup_errors, feature_importance.
+// Relationships: requests[request_id] 1-* predictions[request_id];
+//                models[model] 1-* predictions[model] and scatter_sample[model].
+// In the team's files residual = actual - predicted (positive = model predicted too short a wait).
+
+DEFINE
+
+MEASURE predictions[Test Requests] =
+    DISTINCTCOUNT ( predictions[request_id] )
+
+MEASURE predictions[MAE (h)] =
+    AVERAGE ( predictions[absolute_error_hours] )
+
+MEASURE predictions[RMSE (h)] =
+    SQRT ( AVERAGEX ( predictions, predictions[residual_hours] ^ 2 ) )
+
+MEASURE predictions[Median Abs Error (h)] =
+    MEDIAN ( predictions[absolute_error_hours] )
+
+MEASURE predictions[Avg Actual (h)] =
+    AVERAGEX ( predictions, RELATED ( requests[actual_hours] ) )
+
+MEASURE predictions[Avg Predicted (h)] =
+    AVERAGE ( predictions[predicted_hours] )
+
+MEASURE predictions[Median Actual (h)] =
+    MEDIANX ( predictions, RELATED ( requests[actual_hours] ) )
+
+MEASURE predictions[Median Predicted (h)] =
+    MEDIAN ( predictions[predicted_hours] )
+
+MEASURE predictions[Bias (h)] =
+    AVERAGE ( predictions[residual_hours] )
+
+MEASURE predictions[% Within 12 h] =
+    DIVIDE (
+        CALCULATE ( COUNTROWS ( predictions ), predictions[absolute_error_hours] <= 12 ),
+        COUNTROWS ( predictions )
+    )
+
+MEASURE predictions[% Within 24 h] =
+    DIVIDE (
+        CALCULATE ( COUNTROWS ( predictions ), predictions[absolute_error_hours] <= 24 ),
+        COUNTROWS ( predictions )
+    )
+
+MEASURE predictions[% Under-predicted] =
+    DIVIDE (
+        CALCULATE ( COUNTROWS ( predictions ), predictions[direction] = "Under" ),
+        COUNTROWS ( predictions )
+    )
+
+MEASURE predictions[Share of Requests] =
+    DIVIDE (
+        COUNTROWS ( predictions ),
+        CALCULATE ( COUNTROWS ( predictions ), ALLSELECTED ( predictions[error_band] ) )
+    )
+
+MEASURE predictions[MAE Chosen Model (h)] =
+    CALCULATE ( [MAE (h)], models[is_best_model] = TRUE () )
+
+MEASURE predictions[MAE Runner-up (h)] =
+    CALCULATE ( [MAE (h)], models[is_best_model] = FALSE () )
+
+MEASURE predictions[Runner-up minus Chosen (h)] =
+    [MAE Runner-up (h)] - [MAE Chosen Model (h)]
+
+MEASURE predictions[Title - Accuracy] =
+    SELECTEDVALUE ( models[model_short], "Both models" )
+        & ": within 24 h for " & FORMAT ( [% Within 24 h], "0%" )
+        & " of requests, average miss " & FORMAT ( [MAE (h)], "0.0" ) & " h"
+
+MEASURE model_performance[Best Model] =
+    CALCULATE (
+        SELECTEDVALUE ( model_performance[model] ),
+        REMOVEFILTERS ( model_performance ),
+        model_performance[is_best_model] = TRUE (),
+        model_performance[split] = "test"
+    )
+
+MEASURE model_performance[Best Model MAE (h)] =
+    CALCULATE (
+        MIN ( model_performance[mae_hours] ),
+        REMOVEFILTERS ( model_performance ),
+        model_performance[is_best_model] = TRUE (),
+        model_performance[split] = "test"
+    )
+
+MEASURE model_performance[Best Model Validation MAE (h)] =
+    CALCULATE (
+        MIN ( model_performance[mae_hours] ),
+        REMOVEFILTERS ( model_performance ),
+        model_performance[is_best_model] = TRUE (),
+        model_performance[split] = "validation"
+    )
+
+MEASURE model_performance[Best Baseline MAE (h)] =
+    CALCULATE (
+        MIN ( model_performance[mae_hours] ),
+        REMOVEFILTERS ( model_performance ),
+        model_performance[model_type] = "Baseline",
+        model_performance[split] = "test"
+    )
+
+MEASURE model_performance[Improvement vs Baseline] =
+    DIVIDE ( [Best Baseline MAE (h)] - [Best Model MAE (h)], [Best Baseline MAE (h)] )
+
+MEASURE model_performance[Selected MAE (h)] =
+    AVERAGE ( model_performance[mae_hours] )
+
+MEASURE model_performance[Bar Colour] =
+    VAR t = SELECTEDVALUE ( model_performance[model_type] )
+    VAR isBest = SELECTEDVALUE ( model_performance[is_best_model] )
+    RETURN
+        SWITCH ( TRUE (), t = "Baseline", "#8C8C8C", isBest = TRUE (), "#D55E00", "#0072B2" )
+
+MEASURE model_performance[Title - Headline] =
+    [Best Model]
+        & IF ( [Improvement vs Baseline] > 0, " beats the best simple baseline by ", " trails the best simple baseline by " )
+        & FORMAT ( ABS ( [Improvement vs Baseline] ), "0.0%" )
+        & " (" & FORMAT ( [Best Model MAE (h)], "0.0" ) & " h vs "
+        & FORMAT ( [Best Baseline MAE (h)], "0.0" ) & " h average error)"
+
+MEASURE subgroup_errors[Group MAE (h)] =
+    AVERAGE ( subgroup_errors[mae_hours] )
+
+MEASURE feature_importance[Total Importance] =
+    SUM ( feature_importance[importance] )
+
+MEASURE feature_importance[Importance Share] =
+    DIVIDE ( SUM ( feature_importance[share_of_total_pct] ), 100 )
+
+EVALUATE
+    ROW (
+        "Chosen model", [Best Model],
+        "Test MAE", [Best Model MAE (h)],
+        "Validation MAE", [Best Model Validation MAE (h)],
+        "Baseline MAE", [Best Baseline MAE (h)],
+        "Improvement", [Improvement vs Baseline]
+    )

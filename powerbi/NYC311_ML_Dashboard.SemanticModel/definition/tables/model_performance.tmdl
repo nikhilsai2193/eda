@@ -1,0 +1,201 @@
+table model_performance
+	lineageTag: f660f882-807f-e528-3f45-360803474b44
+
+	measure 'Best Model' = ```
+			CALCULATE (
+			    SELECTEDVALUE ( model_performance[model] ),
+			    REMOVEFILTERS ( model_performance ),
+			    model_performance[is_best_model] = TRUE (),
+			    model_performance[split] = "test"
+			)
+			```
+		lineageTag: 12e63f32-3ad9-7d2e-7b1c-2a3d11e4e972
+
+	measure 'Best Model MAE (h)' = ```
+			CALCULATE (
+			    MIN ( model_performance[mae_hours] ),
+			    REMOVEFILTERS ( model_performance ),
+			    model_performance[is_best_model] = TRUE (),
+			    model_performance[split] = "test"
+			)
+			```
+		formatString: 0.0
+		lineageTag: 3ed24a5b-e090-8708-7a23-dae7d8d9cae7
+
+	measure 'Best Model Validation MAE (h)' = ```
+			CALCULATE (
+			    MIN ( model_performance[mae_hours] ),
+			    REMOVEFILTERS ( model_performance ),
+			    model_performance[is_best_model] = TRUE (),
+			    model_performance[split] = "validation"
+			)
+			```
+		formatString: 0.0
+		lineageTag: 5dd7ecb4-9a0b-2adf-6434-d3ec7822bb0a
+
+	measure 'Best Baseline MAE (h)' = ```
+			CALCULATE (
+			    MIN ( model_performance[mae_hours] ),
+			    REMOVEFILTERS ( model_performance ),
+			    model_performance[model_type] = "Baseline",
+			    model_performance[split] = "test"
+			)
+			```
+		formatString: 0.0
+		lineageTag: b5629932-59ec-329c-caad-419e67f71528
+
+	measure 'Improvement vs Baseline' = ```
+			DIVIDE ( [Best Baseline MAE (h)] - [Best Model MAE (h)], [Best Baseline MAE (h)] )
+			```
+		formatString: 0.0%
+		lineageTag: 7e38ec6e-d76d-9125-3455-cd68aee72713
+
+	measure 'Selected MAE (h)' = ```
+			AVERAGE ( model_performance[mae_hours] )
+			```
+		formatString: 0.0
+		lineageTag: 95bae3b7-04ba-8bc8-35ca-698517d986dd
+
+	measure 'Bar Colour' = ```
+			VAR t = SELECTEDVALUE ( model_performance[model_type] )
+			VAR isBest = SELECTEDVALUE ( model_performance[is_best_model] )
+			RETURN
+			    SWITCH ( TRUE (), t = "Baseline", "#8C8C8C", isBest = TRUE (), "#D55E00", "#0072B2" )
+			```
+		lineageTag: cd4490e9-3a52-7ea6-4a6e-00c25a53531f
+
+	measure 'Title - Headline' = ```
+			[Best Model]
+			    & IF ( [Improvement vs Baseline] > 0, " beats the best simple baseline by ", " trails the best simple baseline by " )
+			    & FORMAT ( ABS ( [Improvement vs Baseline] ), "0.0%" )
+			    & " (" & FORMAT ( [Best Model MAE (h)], "0.0" ) & " h vs "
+			    & FORMAT ( [Best Baseline MAE (h)], "0.0" ) & " h average error)"
+			```
+		lineageTag: 98fc36aa-3be2-a140-49b8-02dca6dc4d75
+
+	column model
+		dataType: string
+		lineageTag: b62d755d-9536-f032-6eae-d9fa4230cbf4
+		summarizeBy: none
+		sourceColumn: model
+
+		annotation SummarizationSetBy = User
+
+	column model_type
+		dataType: string
+		lineageTag: 4eb0ef62-f1cd-99aa-b54f-8a9121828b57
+		summarizeBy: none
+		sourceColumn: model_type
+
+		annotation SummarizationSetBy = User
+
+	column split
+		dataType: string
+		lineageTag: c0a51fe8-1987-6cec-b0ca-77a679c1d965
+		summarizeBy: none
+		sourceColumn: split
+
+		annotation SummarizationSetBy = User
+
+	column n_rows
+		dataType: int64
+		formatString: #,0
+		lineageTag: c02202e7-5b2c-7ae9-c17d-2f92b2058c64
+		summarizeBy: none
+		sourceColumn: n_rows
+
+		annotation SummarizationSetBy = User
+
+	column mae_hours
+		dataType: double
+		formatString: 0.00
+		lineageTag: cfa5e8a6-5ff9-0106-53c1-afe54024eaac
+		summarizeBy: none
+		sourceColumn: mae_hours
+
+		annotation SummarizationSetBy = User
+
+	column rmse_hours
+		dataType: double
+		formatString: 0.00
+		lineageTag: e7f40d87-bc9a-d518-62cd-36ad8994105c
+		summarizeBy: none
+		sourceColumn: rmse_hours
+
+		annotation SummarizationSetBy = User
+
+	column r2
+		dataType: double
+		formatString: 0.000
+		lineageTag: a67aef3c-1d19-b150-4ea9-b12f36fb7f01
+		summarizeBy: none
+		sourceColumn: r2
+
+		annotation SummarizationSetBy = User
+
+	column median_ae_hours
+		dataType: double
+		formatString: 0.00
+		lineageTag: 445500bd-1018-b32e-32eb-bce5f3cb72d6
+		summarizeBy: none
+		sourceColumn: median_ae_hours
+
+		annotation SummarizationSetBy = User
+
+	column log_rmse
+		dataType: double
+		formatString: 0.000
+		lineageTag: 6dd0c246-b500-2b24-8832-5ba4db1284ae
+		summarizeBy: none
+		sourceColumn: log_rmse
+
+		annotation SummarizationSetBy = User
+
+	column is_best_model
+		dataType: boolean
+		lineageTag: de0a2a05-c05d-273a-c874-abac8cc862bc
+		summarizeBy: none
+		sourceColumn: is_best_model
+
+		annotation SummarizationSetBy = User
+
+	column improvement_vs_best_baseline_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: 1d1e9fe2-e034-23a4-cf54-28efe01788b3
+		summarizeBy: none
+		sourceColumn: improvement_vs_best_baseline_pct
+
+		annotation SummarizationSetBy = User
+
+	column test_mae_rank
+		dataType: double
+		formatString: 0
+		lineageTag: 24f0c403-acb4-d617-f809-2b9ed5518576
+		summarizeBy: none
+		sourceColumn: test_mae_rank
+
+		annotation SummarizationSetBy = User
+
+	column validation_rank
+		dataType: double
+		formatString: 0
+		lineageTag: b6df3675-1e0f-1581-b0e1-4c3b169d58a6
+		summarizeBy: none
+		sourceColumn: validation_rank
+
+		annotation SummarizationSetBy = User
+
+	partition model_performance = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "model_performance.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, {"improvement_vs_best_baseline_pct", "test_mae_rank", "validation_rank"}),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"model", type text}, {"model_type", type text}, {"split", type text}, {"n_rows", Int64.Type}, {"mae_hours", type number}, {"rmse_hours", type number}, {"r2", type number}, {"median_ae_hours", type number}, {"log_rmse", type number}, {"improvement_vs_best_baseline_pct", type number}, {"test_mae_rank", type number}, {"validation_rank", type number}}, "en-US"),
+				    Bools = Table.TransformColumns(Typed, {{"is_best_model", each _ = "True", type logical}})
+				in
+				    Bools
+
+	annotation PBI_ResultType = Table

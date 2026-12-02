@@ -1,0 +1,109 @@
+model,dimension,group,requests,mae_hours,rmse_hours,median_ae_hours,group_order,is_best_model
+Gradient Boosting,Borough,Bronx,81317,20.2867,26.6237,16.1307,0,False
+Gradient Boosting,Borough,Brooklyn,70186,33.8563,48.7676,24.4394,0,False
+Gradient Boosting,Borough,Manhattan,59016,22.4824,53.2583,17.3062,0,False
+Gradient Boosting,Borough,Queens,32045,35.035,56.7787,23.4321,0,False
+Gradient Boosting,Borough,Staten Island,2788,21.503,29.0413,16.6596,0,False
+Gradient Boosting,Heat season,Heating Season,229160,26.8491,45.2854,19.3116,1,False
+Gradient Boosting,Heat season,Off-Season,16193,23.6311,41.3328,16.0545,2,False
+Gradient Boosting,Year,2025,42316,21.4446,49.0813,18.0668,2025,False
+Gradient Boosting,Year,2026,203037,27.7188,44.1453,19.3246,2026,False
+Gradient Boosting,Workload band,High,101372,30.6866,47.6214,22.2262,4,False
+Gradient Boosting,Workload band,Low,49513,22.9485,45.348,16.3669,1,False
+Gradient Boosting,Workload band,Medium-high,50771,24.912,42.3084,18.2868,3,False
+Gradient Boosting,Workload band,Medium-low,43697,23.4244,41.436,17.5021,2,False
+Gradient Boosting,Duration bucket,0-24h,59857,16.4593,18.8064,15.7826,1,False
+Gradient Boosting,Duration bucket,168h+,745,265.4674,512.9262,152.313,5,False
+Gradient Boosting,Duration bucket,24-48h,75258,8.5844,10.5417,7.4927,2,False
+Gradient Boosting,Duration bucket,48-72h,56887,25.2178,26.8397,25.1282,3,False
+Gradient Boosting,Duration bucket,72-168h,52606,62.1946,66.2799,56.4032,4,False
+LightGBM,Borough,Bronx,81317,20.2991,26.6981,16.1321,0,False
+LightGBM,Borough,Brooklyn,70186,33.8703,48.6629,24.5127,0,False
+LightGBM,Borough,Manhattan,59016,22.1504,52.9868,17.0371,0,False
+LightGBM,Borough,Queens,32045,34.1036,55.6762,22.9693,0,False
+LightGBM,Borough,Staten Island,2788,21.927,29.6526,16.7162,0,False
+LightGBM,Heat season,Heating Season,229160,26.6073,44.9409,19.3234,1,False
+LightGBM,Heat season,Off-Season,16193,24.1962,42.1861,16.0242,2,False
+LightGBM,Year,2025,42316,21.1959,48.8886,17.8483,2025,False
+LightGBM,Year,2026,203037,27.5428,43.8559,19.3991,2026,False
+LightGBM,Workload band,High,101372,30.3133,47.1343,22.2024,4,False
+LightGBM,Workload band,Low,49513,23.0276,45.4596,16.1266,1,False
+LightGBM,Workload band,Medium-high,50771,24.7494,42.0472,18.2744,3,False
+LightGBM,Workload band,Medium-low,43697,23.3308,41.2497,17.5671,2,False
+LightGBM,Duration bucket,0-24h,59857,16.0754,18.7073,15.2692,1,False
+LightGBM,Duration bucket,168h+,745,263.7255,512.2982,150.103,5,False
+LightGBM,Duration bucket,24-48h,75258,9.0892,11.1675,7.939,2,False
+LightGBM,Duration bucket,48-72h,56887,25.0447,26.8678,25.0386,3,False
+LightGBM,Duration bucket,72-168h,52606,61.2416,65.3593,55.8692,4,False
+Linear Regression,Borough,Bronx,81317,21.6898,28.3018,17.4264,0,False
+Linear Regression,Borough,Brooklyn,70186,34.2909,48.7759,25.8376,0,False
+Linear Regression,Borough,Manhattan,59016,22.7516,53.4957,17.4081,0,False
+Linear Regression,Borough,Queens,32045,34.8483,56.2933,23.99,0,False
+Linear Regression,Borough,Staten Island,2788,22.868,30.8061,17.5562,0,False
+Linear Regression,Heat season,Heating Season,229160,27.4517,45.5512,20.359,1,False
+Linear Regression,Heat season,Off-Season,16193,24.8787,42.8364,16.3723,2,False
+Linear Regression,Year,2025,42316,23.094,50.2321,19.3959,2025,False
+Linear Regression,Year,2026,203037,28.1547,44.2982,20.2447,2026,False
+Linear Regression,Workload band,High,101372,30.0168,46.4301,22.7005,4,False
+Linear Regression,Workload band,Low,49513,24.3234,46.7034,16.3548,1,False
+Linear Regression,Workload band,Medium-high,50771,26.5549,43.878,20.4463,3,False
+Linear Regression,Workload band,Medium-low,43697,25.1341,43.033,18.413,2,False
+Linear Regression,Duration bucket,0-24h,59857,14.2997,17.9925,12.3881,1,False
+Linear Regression,Duration bucket,168h+,745,262.4531,512.6219,150.5493,5,False
+Linear Regression,Duration bucket,24-48h,75258,11.3593,13.8635,10.1393,2,False
+Linear Regression,Duration bucket,48-72h,56887,27.7169,29.5801,28.2179,3,False
+Linear Regression,Duration bucket,72-168h,52606,61.0315,65.517,56.6189,4,False
+Random Forest,Borough,Bronx,81317,20.1618,26.5366,16.0037,0,False
+Random Forest,Borough,Brooklyn,70186,33.1316,47.7757,24.085,0,False
+Random Forest,Borough,Manhattan,59016,21.8926,52.6621,17.209,0,False
+Random Forest,Borough,Queens,32045,33.7561,55.2708,23.0366,0,False
+Random Forest,Borough,Staten Island,2788,21.7082,29.28,16.8315,0,False
+Random Forest,Heat season,Heating Season,229160,26.2438,44.471,19.1779,1,False
+Random Forest,Heat season,Off-Season,16193,23.7843,41.7414,15.8134,2,False
+Random Forest,Year,2025,42316,21.0647,48.7908,17.7531,2025,False
+Random Forest,Year,2026,203037,27.127,43.3005,19.2079,2026,False
+Random Forest,Workload band,High,101372,29.8754,46.5433,22.0063,4,False
+Random Forest,Workload band,Low,49513,22.7417,45.1593,16.0924,1,False
+Random Forest,Workload band,Medium-high,50771,24.3989,41.5935,18.2001,3,False
+Random Forest,Workload band,Medium-low,43697,23.0191,40.8748,17.2982,2,False
+Random Forest,Duration bucket,0-24h,59857,17.1222,19.7419,16.1883,1,False
+Random Forest,Duration bucket,168h+,745,262.751,511.7827,149.2931,5,False
+Random Forest,Duration bucket,24-48h,75258,8.8568,10.8864,7.6853,2,False
+Random Forest,Duration bucket,48-72h,56887,23.9376,25.9127,24.079,3,False
+Random Forest,Duration bucket,72-168h,52606,59.8837,64.0542,54.767,4,False
+Ridge Regression,Borough,Bronx,81317,21.7031,28.322,17.4393,0,False
+Ridge Regression,Borough,Brooklyn,70186,34.3123,48.7962,25.8869,0,False
+Ridge Regression,Borough,Manhattan,59016,22.7588,53.5054,17.4062,0,False
+Ridge Regression,Borough,Queens,32045,34.8391,56.2872,23.9277,0,False
+Ridge Regression,Borough,Staten Island,2788,22.8742,30.7826,17.6173,0,False
+Ridge Regression,Heat season,Heating Season,229160,27.4643,45.5624,20.3583,1,False
+Ridge Regression,Heat season,Off-Season,16193,24.8709,42.8619,16.3078,2,False
+Ridge Regression,Year,2025,42316,23.1133,50.245,19.4336,2025,False
+Ridge Regression,Year,2026,203037,28.1643,44.3101,20.2376,2026,False
+Ridge Regression,Workload band,High,101372,30.033,46.4451,22.7054,4,False
+Ridge Regression,Workload band,Low,49513,24.3198,46.7118,16.3215,1,False
+Ridge Regression,Workload band,Medium-high,50771,26.5645,43.8862,20.4678,3,False
+Ridge Regression,Workload band,Medium-low,43697,25.1525,43.047,18.4172,2,False
+Ridge Regression,Duration bucket,0-24h,59857,14.2524,17.9294,12.3671,1,False
+Ridge Regression,Duration bucket,168h+,745,262.5966,512.6608,150.5334,5,False
+Ridge Regression,Duration bucket,24-48h,75258,11.3641,13.8552,10.1607,2,False
+Ridge Regression,Duration bucket,48-72h,56887,27.7584,29.6159,28.2527,3,False
+Ridge Regression,Duration bucket,72-168h,52606,61.0838,65.5565,56.6676,4,False
+XGBoost,Borough,Bronx,81317,20.1933,26.5529,16.0622,0,True
+XGBoost,Borough,Brooklyn,70186,33.3683,48.0733,24.2502,0,True
+XGBoost,Borough,Manhattan,59016,22.0444,52.8918,16.9956,0,True
+XGBoost,Borough,Queens,32045,34.1675,55.7829,22.9683,0,True
+XGBoost,Borough,Staten Island,2788,21.8903,29.553,16.8532,0,True
+XGBoost,Heat season,Heating Season,229160,26.4459,44.7662,19.2191,1,True
+XGBoost,Heat season,Off-Season,16193,23.5067,41.245,15.9795,2,True
+XGBoost,Year,2025,42316,21.118,48.8594,17.7612,2025,True
+XGBoost,Year,2026,203037,27.3219,43.5889,19.2454,2026,True
+XGBoost,Workload band,High,101372,30.2154,46.9978,22.1084,4,True
+XGBoost,Workload band,Low,49513,22.6463,45.0401,16.0446,1,True
+XGBoost,Workload band,Medium-high,50771,24.5724,41.8749,18.3117,3,True
+XGBoost,Workload band,Medium-low,43697,23.0939,40.9868,17.3234,2,True
+XGBoost,Duration bucket,0-24h,59857,16.3667,18.9815,15.4404,1,True
+XGBoost,Duration bucket,168h+,745,263.2036,512.1127,149.53,5,True
+XGBoost,Duration bucket,24-48h,75258,8.957,11.0122,7.7997,2,True
+XGBoost,Duration bucket,48-72h,56887,24.645,26.5145,24.7119,3,True
+XGBoost,Duration bucket,72-168h,52606,60.6237,64.7741,55.4111,4,True

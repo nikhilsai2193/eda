@@ -1,0 +1,100 @@
+table subgroup_errors
+	lineageTag: 6e2bed4b-7146-0404-6db2-0ec55fc39ac0
+
+	measure 'Group MAE (h)' = ```
+			AVERAGE ( subgroup_errors[mae_hours] )
+			```
+		formatString: 0.0
+		lineageTag: 6e9724d8-2f8c-b20a-55cd-0a308e34b863
+
+	column model
+		dataType: string
+		lineageTag: 8022ec7d-a5c1-000f-04ea-1a03dfdb5237
+		summarizeBy: none
+		sourceColumn: model
+
+		annotation SummarizationSetBy = User
+
+	column dimension
+		dataType: string
+		lineageTag: c2991938-a65b-3897-c793-0b3f2c5cf2d0
+		summarizeBy: none
+		sourceColumn: dimension
+
+		annotation SummarizationSetBy = User
+
+	column group
+		dataType: string
+		lineageTag: ad671cad-c720-998e-1d00-25b76bcfb0c6
+		summarizeBy: none
+		sourceColumn: group
+		sortByColumn: group_order
+
+		annotation SummarizationSetBy = User
+
+	column requests
+		dataType: int64
+		formatString: #,0
+		lineageTag: bbb878a9-7957-c416-f10d-6f09dc6a1222
+		summarizeBy: none
+		sourceColumn: requests
+
+		annotation SummarizationSetBy = User
+
+	column mae_hours
+		dataType: double
+		formatString: 0.00
+		lineageTag: 9e9f618a-b9ca-8f77-5aae-8a811d9a280c
+		summarizeBy: none
+		sourceColumn: mae_hours
+
+		annotation SummarizationSetBy = User
+
+	column rmse_hours
+		dataType: double
+		formatString: 0.00
+		lineageTag: 29786c2a-e7a0-e003-035e-a8111f1d3242
+		summarizeBy: none
+		sourceColumn: rmse_hours
+
+		annotation SummarizationSetBy = User
+
+	column median_ae_hours
+		dataType: double
+		formatString: 0.00
+		lineageTag: 8bb06264-5d1c-9b0e-a7fe-04e45bc11794
+		summarizeBy: none
+		sourceColumn: median_ae_hours
+
+		annotation SummarizationSetBy = User
+
+	column group_order
+		dataType: int64
+		formatString: 0
+		lineageTag: b16744f5-275d-c10e-e47f-aedc9a921d91
+		summarizeBy: none
+		sourceColumn: group_order
+		isHidden
+
+		annotation SummarizationSetBy = User
+
+	column is_best_model
+		dataType: boolean
+		lineageTag: 17fd431d-e660-041a-6e2e-887133ef6b2d
+		summarizeBy: none
+		sourceColumn: is_best_model
+
+		annotation SummarizationSetBy = User
+
+	partition subgroup_errors = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "subgroup_errors.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"model", type text}, {"dimension", type text}, {"group", type text}, {"requests", Int64.Type}, {"mae_hours", type number}, {"rmse_hours", type number}, {"median_ae_hours", type number}, {"group_order", Int64.Type}}, "en-US"),
+				    Bools = Table.TransformColumns(Typed, {{"is_best_model", each _ = "True", type logical}})
+				in
+				    Bools
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,91 @@
+table scatter_sample
+	lineageTag: 2002f2c8-edff-9de9-2ee1-0c3b8c97ebfe
+
+	column request_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 18a45ada-3d3c-8b89-3c3a-659fdee43a20
+		summarizeBy: none
+		sourceColumn: request_id
+
+		annotation SummarizationSetBy = User
+
+	column model
+		dataType: string
+		lineageTag: 1880ab19-975c-a768-01e2-d00228ddfa7d
+		summarizeBy: none
+		sourceColumn: model
+
+		annotation SummarizationSetBy = User
+
+	column borough
+		dataType: string
+		lineageTag: dd5e23b0-f36f-5faa-47a3-61913ad7e9e2
+		summarizeBy: none
+		sourceColumn: borough
+
+		annotation SummarizationSetBy = User
+
+	column heat_season
+		dataType: string
+		lineageTag: b43a3824-268f-2e58-2e47-a15758c4d4d3
+		summarizeBy: none
+		sourceColumn: heat_season
+
+		annotation SummarizationSetBy = User
+
+	column duration_bucket
+		dataType: string
+		lineageTag: 1813880a-ee73-6c82-6db5-ef9086261d98
+		summarizeBy: none
+		sourceColumn: duration_bucket
+
+		annotation SummarizationSetBy = User
+
+	column actual_hours
+		dataType: double
+		formatString: 0.0
+		lineageTag: c146daa9-e343-7054-3730-62c8e28faa37
+		summarizeBy: none
+		sourceColumn: actual_hours
+
+		annotation SummarizationSetBy = User
+
+	column predicted_hours
+		dataType: double
+		formatString: 0.0
+		lineageTag: 3ed83411-40ab-58f7-8635-fdf00ba87e67
+		summarizeBy: none
+		sourceColumn: predicted_hours
+
+		annotation SummarizationSetBy = User
+
+	column absolute_error_hours
+		dataType: double
+		formatString: 0.0
+		lineageTag: 02726f36-7721-2671-5fb9-b102fc6710b2
+		summarizeBy: none
+		sourceColumn: absolute_error_hours
+
+		annotation SummarizationSetBy = User
+
+	column actual_hours_capped_240
+		dataType: double
+		formatString: 0.0
+		lineageTag: bc7c9787-e02f-b0ed-0f75-d555e2ec5717
+		summarizeBy: none
+		sourceColumn: actual_hours_capped_240
+
+		annotation SummarizationSetBy = User
+
+	partition scatter_sample = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "scatter_sample.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"request_id", Int64.Type}, {"model", type text}, {"borough", type text}, {"heat_season", type text}, {"duration_bucket", type text}, {"actual_hours", type number}, {"predicted_hours", type number}, {"absolute_error_hours", type number}, {"actual_hours_capped_240", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
