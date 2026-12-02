@@ -1,0 +1,7 @@
+run_id,model_family,best_params_json,search_rows_train,search_rows_validation,n_iter,runtime_seconds
+20261201_135609_Linear_Regression,Linear Regression,"{""model__fit_intercept"": false}",250000,245353,2,347.5714659690857
+20261201_140206_Ridge_Regression,Ridge Regression,"{""model__alpha"": 100.0, ""model__fit_intercept"": false}",250000,245353,8,238.2978949546814
+20261201_140609_Gradient_Boosting,Gradient Boosting,"{""model__l2_regularization"": 1, ""model__learning_rate"": 0.03, ""model__max_iter"": 100, ""model__max_leaf_nodes"": 31, ""model__min_samples_leaf"": 500}",250000,245353,20,443.0729131698608
+20261201_141336_Random_Forest,Random Forest,"{""model__max_depth"": null, ""model__max_features"": 1.0, ""model__max_samples"": 0.25, ""model__min_samples_leaf"": 10, ""model__n_estimators"": 400}",250000,245353,20,2428.1842222213745
+20261201_145416_LightGBM,LightGBM,"{""model__learning_rate"": 0.04, ""model__min_child_samples"": 30, ""model__n_estimators"": 150, ""model__num_leaves"": 45, ""model__reg_alpha"": 0.1, ""model__reg_lambda"": 5}",250000,245353,20,295.41441822052
+20261201_145916_XGBoost,XGBoost,"{""model__colsample_bytree"": 0.5, ""model__learning_rate"": 0.01, ""model__max_depth"": 10, ""model__min_child_weight"": 10, ""model__n_estimators"": 400, ""model__reg_alpha"": 1, ""model__reg_lambda"": 1, ""model__subsample"": 0.7}",250000,245353,20,555.3828830718994

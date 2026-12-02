@@ -1,0 +1,4 @@
+{
+  "model__fit_intercept": false,
+  "model__alpha": 100.0
+}
