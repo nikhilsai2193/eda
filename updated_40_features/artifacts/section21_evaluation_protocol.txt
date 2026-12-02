@@ -1,0 +1,1 @@
+Validation is used for hyperparameter tuning and model-family selection. The selected model is refit on training plus validation data. The final test period is held out and evaluated once. Test-set explainability is post-hoc only.

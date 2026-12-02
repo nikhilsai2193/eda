@@ -1,0 +1,7 @@
+{
+  "model__n_estimators": 400,
+  "model__min_samples_leaf": 10,
+  "model__max_samples": 0.25,
+  "model__max_features": 1.0,
+  "model__max_depth": null
+}

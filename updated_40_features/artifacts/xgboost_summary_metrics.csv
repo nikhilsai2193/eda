@@ -1,0 +1,3 @@
+run_id,model_family,split,n_rows,MAE_hours,RMSE_hours,R2_hours,MedianAE_hours,Log_RMSE,within_24h,within_48h,filing_month_median_MAE_hours,MAE_gain_vs_baseline_hours
+20261201_145916_XGBoost,XGBoost,validation,245353,18.2359,55.0891,0.0466,14.7767,0.7278,0.7394,0.9652,20.7895,2.5536
+20261201_145916_XGBoost,XGBoost,test,245353,23.6217,41.5853,0.0543,17.3245,0.7537,0.6491,0.8842,25.3454,1.7238

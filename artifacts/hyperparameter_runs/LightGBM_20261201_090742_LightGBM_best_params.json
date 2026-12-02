@@ -1,0 +1,8 @@
+{
+  "model__reg_lambda": 5,
+  "model__reg_alpha": 1,
+  "model__num_leaves": 15,
+  "model__n_estimators": 200,
+  "model__min_child_samples": 50,
+  "model__learning_rate": 0.05
+}
