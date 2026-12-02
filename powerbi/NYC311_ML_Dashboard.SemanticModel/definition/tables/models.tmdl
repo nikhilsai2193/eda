@@ -1,0 +1,50 @@
+table models
+	lineageTag: bc59bc2a-53ef-ef7e-c005-c46e3bb5973e
+
+	column model
+		dataType: string
+		lineageTag: 15c8f1b2-3d82-16f2-d31a-fe77641d3050
+		summarizeBy: none
+		sourceColumn: model
+
+		annotation SummarizationSetBy = User
+
+	column model_short
+		dataType: string
+		lineageTag: 80f30212-45a4-b922-73e7-499649edbdf9
+		summarizeBy: none
+		sourceColumn: model_short
+		sortByColumn: model_order
+
+		annotation SummarizationSetBy = User
+
+	column is_best_model
+		dataType: boolean
+		lineageTag: 32faddc4-9454-86a9-b188-630e2fe08299
+		summarizeBy: none
+		sourceColumn: is_best_model
+
+		annotation SummarizationSetBy = User
+
+	column model_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ffa3941-54d9-d5ba-c6d0-816673a01e20
+		summarizeBy: none
+		sourceColumn: model_order
+		isHidden
+
+		annotation SummarizationSetBy = User
+
+	partition models = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "models.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"model", type text}, {"model_short", type text}, {"model_order", Int64.Type}}, "en-US"),
+				    Bools = Table.TransformColumns(Typed, {{"is_best_model", each _ = "True", type logical}})
+				in
+				    Bools
+
+	annotation PBI_ResultType = Table

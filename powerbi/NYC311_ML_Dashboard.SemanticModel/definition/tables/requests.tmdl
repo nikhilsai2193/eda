@@ -1,0 +1,154 @@
+table requests
+	lineageTag: 306f7616-3342-16ea-520b-e7b7f2894393
+
+	column request_id
+		dataType: int64
+		formatString: 0
+		lineageTag: accc1b60-ea90-0549-71d3-7115594747f4
+		summarizeBy: none
+		sourceColumn: request_id
+
+		annotation SummarizationSetBy = User
+
+	column created_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 4768a49c-0acb-77c4-42bd-bd0420c4c021
+		summarizeBy: none
+		sourceColumn: created_date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column created_month
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 063d1682-3fd1-d577-5197-897af55dd790
+		summarizeBy: none
+		sourceColumn: created_month
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column created_hour
+		dataType: int64
+		formatString: 0
+		lineageTag: 15aa2adf-9c46-b770-3d43-7c2daca8989a
+		summarizeBy: none
+		sourceColumn: created_hour
+
+		annotation SummarizationSetBy = User
+
+	column weekday
+		dataType: string
+		lineageTag: 747928a2-ddab-8322-9986-94bd7392b4f7
+		summarizeBy: none
+		sourceColumn: weekday
+		sortByColumn: weekday_num
+
+		annotation SummarizationSetBy = User
+
+	column weekday_num
+		dataType: int64
+		formatString: 0
+		lineageTag: 9173cd37-1d62-4563-e2ac-d7830283a1ff
+		summarizeBy: none
+		sourceColumn: weekday_num
+		isHidden
+
+		annotation SummarizationSetBy = User
+
+	column borough
+		dataType: string
+		lineageTag: 71613484-18f1-b511-ef9d-4d12971f3876
+		summarizeBy: none
+		sourceColumn: borough
+
+		annotation SummarizationSetBy = User
+
+	column heat_season
+		dataType: string
+		lineageTag: 9cb1578d-b467-d95a-0cf3-1e9999163f7e
+		summarizeBy: none
+		sourceColumn: heat_season
+
+		annotation SummarizationSetBy = User
+
+	column workload_band
+		dataType: string
+		lineageTag: 22985b72-855e-16ed-e47a-aed0c504a325
+		summarizeBy: none
+		sourceColumn: workload_band
+		sortByColumn: workload_order
+
+		annotation SummarizationSetBy = User
+
+	column workload_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b5d190d-3f3a-8523-e29d-c38ae392acbe
+		summarizeBy: none
+		sourceColumn: workload_order
+		isHidden
+
+		annotation SummarizationSetBy = User
+
+	column duration_bucket
+		dataType: string
+		lineageTag: 76e0b73a-7748-1f07-80c8-85cb3ee50d11
+		summarizeBy: none
+		sourceColumn: duration_bucket
+		sortByColumn: duration_order
+
+		annotation SummarizationSetBy = User
+
+	column duration_order
+		dataType: int64
+		formatString: 0
+		lineageTag: cc762407-557e-7e10-8741-29ec54e43eb3
+		summarizeBy: none
+		sourceColumn: duration_order
+		isHidden
+
+		annotation SummarizationSetBy = User
+
+	column city_volume_before
+		dataType: int64
+		formatString: #,0
+		lineageTag: 40173cd3-e625-a9a8-d56f-cdd832075c42
+		summarizeBy: none
+		sourceColumn: city_volume_before
+
+		annotation SummarizationSetBy = User
+
+	column building_prior_365d
+		dataType: int64
+		formatString: #,0
+		lineageTag: 877a1b11-5c0f-d316-9335-45c12d5f40c9
+		summarizeBy: none
+		sourceColumn: building_prior_365d
+
+		annotation SummarizationSetBy = User
+
+	column actual_hours
+		dataType: double
+		formatString: 0.0
+		lineageTag: 64ea3d79-22dd-ad89-6cb4-2c002fd10419
+		summarizeBy: none
+		sourceColumn: actual_hours
+
+		annotation SummarizationSetBy = User
+
+	partition requests = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "requests.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"request_id", Int64.Type}, {"created_date", type date}, {"created_month", type date}, {"created_hour", Int64.Type}, {"weekday", type text}, {"weekday_num", Int64.Type}, {"borough", type text}, {"heat_season", type text}, {"workload_band", type text}, {"workload_order", Int64.Type}, {"duration_bucket", type text}, {"duration_order", Int64.Type}, {"city_volume_before", Int64.Type}, {"building_prior_365d", Int64.Type}, {"actual_hours", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

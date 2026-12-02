@@ -1,0 +1,19 @@
+model,model_type,split,n_rows,mae_hours,rmse_hours,r2,median_ae_hours,log_rmse,is_best_model,improvement_vs_best_baseline_pct,test_mae_rank,validation_rank
+Linear Regression,ML model,validation,245353,20.858,56.9168,-0.0177,16.665,0.8084,False,,,6.0
+Linear Regression,ML model,test,245353,27.2819,45.377,-0.1261,20.063,0.8453,False,-7.6403,8.0,6.0
+Ridge Regression,ML model,validation,245353,20.2083,56.616,-0.007,16.0638,0.7888,False,,,5.0
+Ridge Regression,ML model,test,245353,27.2931,45.3891,-0.1267,20.0561,0.8455,False,-7.6845,9.0,5.0
+Gradient Boosting,ML model,validation,245353,19.3385,56.142,0.0098,15.3068,0.7567,False,,,2.0
+Gradient Boosting,ML model,test,245353,26.6367,45.0352,-0.1092,19.0768,0.8253,False,-5.0946,7.0,2.0
+Random Forest,ML model,validation,245353,19.5221,56.2641,0.0055,15.3582,0.7629,False,,,4.0
+Random Forest,ML model,test,245353,26.0814,44.296,-0.0731,18.9208,0.8139,False,-2.9039,4.0,4.0
+LightGBM,ML model,validation,245353,19.4463,56.2202,0.007,15.3391,0.7585,False,,,3.0
+LightGBM,ML model,test,245353,26.4481,44.7643,-0.0959,19.0811,0.8205,False,-4.3506,6.0,3.0
+XGBoost,ML model,validation,245353,19.2183,56.0186,0.0141,15.2421,0.7549,True,,,1.0
+XGBoost,ML model,test,245353,26.2519,44.5424,-0.085,18.9606,0.8159,True,-3.5764,5.0,1.0
+Global median,Baseline,validation,245353,21.0071,56.4841,-0.0023,18.5869,0.853,False,,,
+Heat-season median,Baseline,validation,245353,21.0047,56.4853,-0.0023,18.5742,0.853,False,,,
+Filing-month median,Baseline,validation,245353,20.7895,56.4889,-0.0025,18.0972,0.8422,False,,,
+Global median,Baseline,test,245353,26.0391,43.3675,-0.0285,20.5418,0.8547,False,-2.7367,3.0,
+Heat-season median,Baseline,test,245353,26.0246,43.3627,-0.0283,20.5183,0.8544,False,-2.6794,2.0,
+Filing-month median,Baseline,test,245353,25.3454,42.8966,-0.0063,20.0678,0.8395,False,0.0,1.0,

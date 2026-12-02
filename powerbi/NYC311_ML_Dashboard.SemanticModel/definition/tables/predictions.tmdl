@@ -1,0 +1,189 @@
+table predictions
+	lineageTag: c4a931fb-19e6-a316-5515-17ae04e95158
+
+	measure 'Test Requests' = ```
+			DISTINCTCOUNT ( predictions[request_id] )
+			```
+		formatString: #,0
+		lineageTag: 01058ef3-d631-6d3d-9866-10e68fc1f082
+
+	measure 'MAE (h)' = ```
+			AVERAGE ( predictions[absolute_error_hours] )
+			```
+		formatString: 0.0
+		lineageTag: e29dba97-c84d-df64-1b1d-539a84251d96
+
+	measure 'RMSE (h)' = ```
+			SQRT ( AVERAGEX ( predictions, predictions[residual_hours] ^ 2 ) )
+			```
+		formatString: 0.0
+		lineageTag: 145de1dc-6db6-233c-fae5-79ecd7797b7f
+
+	measure 'Median Abs Error (h)' = ```
+			MEDIAN ( predictions[absolute_error_hours] )
+			```
+		formatString: 0.0
+		lineageTag: d8633547-c7da-8fff-1c42-8c18dcb354a5
+
+	measure 'Avg Actual (h)' = ```
+			AVERAGEX ( predictions, RELATED ( requests[actual_hours] ) )
+			```
+		formatString: 0.0
+		lineageTag: 723213c4-a6f7-cd59-22e5-9be44e62e5e6
+
+	measure 'Avg Predicted (h)' = ```
+			AVERAGE ( predictions[predicted_hours] )
+			```
+		formatString: 0.0
+		lineageTag: d3b4aced-3b28-738e-ce7b-d8378c3dba6b
+
+	measure 'Median Actual (h)' = ```
+			MEDIANX ( predictions, RELATED ( requests[actual_hours] ) )
+			```
+		formatString: 0.0
+		lineageTag: da829a2a-ed2b-84f5-2021-bf8cea67aca7
+
+	measure 'Median Predicted (h)' = ```
+			MEDIAN ( predictions[predicted_hours] )
+			```
+		formatString: 0.0
+		lineageTag: 9d831572-a07e-c35a-5992-c20c7d97cc4b
+
+	measure 'Bias (h)' = ```
+			AVERAGE ( predictions[residual_hours] )
+			```
+		formatString: 0.0
+		lineageTag: 2600842b-04c1-2322-a6aa-912624b3a27b
+
+	measure '% Within 12 h' = ```
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( predictions ), predictions[absolute_error_hours] <= 12 ),
+			    COUNTROWS ( predictions )
+			)
+			```
+		formatString: 0%
+		lineageTag: f3b510c5-5f12-0f8e-1903-492f874f7b51
+
+	measure '% Within 24 h' = ```
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( predictions ), predictions[absolute_error_hours] <= 24 ),
+			    COUNTROWS ( predictions )
+			)
+			```
+		formatString: 0%
+		lineageTag: e8e8b689-4d17-679e-904e-6ef726227fa1
+
+	measure '% Under-predicted' = ```
+			DIVIDE (
+			    CALCULATE ( COUNTROWS ( predictions ), predictions[direction] = "Under" ),
+			    COUNTROWS ( predictions )
+			)
+			```
+		formatString: 0%
+		lineageTag: 7be449e1-dc69-70df-c022-6b92bd124499
+
+	measure 'Share of Requests' = ```
+			DIVIDE (
+			    COUNTROWS ( predictions ),
+			    CALCULATE ( COUNTROWS ( predictions ), ALLSELECTED ( predictions[error_band] ) )
+			)
+			```
+		formatString: 0.0%
+		lineageTag: f902cde6-7273-346e-ec57-c193c2a3685f
+
+	measure 'MAE Chosen Model (h)' = ```
+			CALCULATE ( [MAE (h)], models[is_best_model] = TRUE () )
+			```
+		formatString: 0.00
+		lineageTag: 9f416e39-19a5-cded-22ad-721f48c15fb0
+
+	measure 'MAE Runner-up (h)' = ```
+			CALCULATE ( [MAE (h)], models[is_best_model] = FALSE () )
+			```
+		formatString: 0.00
+		lineageTag: 3e5c5eb1-c789-f84d-4873-58b00d627735
+
+	measure 'Runner-up minus Chosen (h)' = ```
+			[MAE Runner-up (h)] - [MAE Chosen Model (h)]
+			```
+		formatString: 0.00
+		lineageTag: 35ed20b7-e9c9-fd27-fab9-aff70244ab0a
+
+	measure 'Title - Accuracy' = ```
+			SELECTEDVALUE ( models[model_short], "Both models" )
+			    & ": within 24 h for " & FORMAT ( [% Within 24 h], "0%" )
+			    & " of requests, average miss " & FORMAT ( [MAE (h)], "0.0" ) & " h"
+			```
+		lineageTag: 50471d2c-a52a-0267-806b-63a4e49225c5
+
+	column request_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 5ef3349d-cfe4-5677-bb9e-6df56483b02d
+		summarizeBy: none
+		sourceColumn: request_id
+
+		annotation SummarizationSetBy = User
+
+	column model
+		dataType: string
+		lineageTag: 193720e1-cdad-c604-8dc1-53b534f8bd6f
+		summarizeBy: none
+		sourceColumn: model
+
+		annotation SummarizationSetBy = User
+
+	column predicted_hours
+		dataType: double
+		formatString: 0.0
+		lineageTag: 915b185c-4261-ff7a-94fa-81631fb194de
+		summarizeBy: none
+		sourceColumn: predicted_hours
+
+		annotation SummarizationSetBy = User
+
+	column residual_hours
+		dataType: double
+		formatString: 0.0
+		lineageTag: 74a1a1fa-048d-78b3-fe1d-860edef3358d
+		summarizeBy: none
+		sourceColumn: residual_hours
+
+		annotation SummarizationSetBy = User
+
+	column absolute_error_hours
+		dataType: double
+		formatString: 0.0
+		lineageTag: 4d1a3597-a6ea-5881-4bb2-a76928378ab2
+		summarizeBy: none
+		sourceColumn: absolute_error_hours
+
+		annotation SummarizationSetBy = User
+
+	column direction
+		dataType: string
+		lineageTag: 3591c6ee-8c75-c47b-12a0-707af6e9887c
+		summarizeBy: none
+		sourceColumn: direction
+
+		annotation SummarizationSetBy = User
+
+	column error_band
+		dataType: string
+		lineageTag: adf370f9-ffe9-635d-cb58-73e29f8d4495
+		summarizeBy: none
+		sourceColumn: error_band
+
+		annotation SummarizationSetBy = User
+
+	partition predictions = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "predictions.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"request_id", Int64.Type}, {"model", type text}, {"predicted_hours", type number}, {"residual_hours", type number}, {"absolute_error_hours", type number}, {"direction", type text}, {"error_band", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

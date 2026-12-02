@@ -1,0 +1,11 @@
+relationship b03ceb6a-a01d-cf63-3b88-ff65d2ff347a
+	fromColumn: predictions.request_id
+	toColumn: requests.request_id
+
+relationship 6f413ecf-4785-4708-5749-a2fcf6a3e413
+	fromColumn: predictions.model
+	toColumn: models.model
+
+relationship 7d7a30a8-791f-e630-36ca-c561fb873a35
+	fromColumn: scatter_sample.model
+	toColumn: models.model

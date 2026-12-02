@@ -1,0 +1,33 @@
+{
+  "name": "NYC311 Heating ML (Okabe-Ito)",
+  "dataColors": ["#0072B2", "#D55E00", "#009E73", "#E69F00", "#56B4E9", "#CC79A7", "#8C8C8C", "#F0E442"],
+  "background": "#FFFFFF",
+  "foreground": "#1F2933",
+  "tableAccent": "#0072B2",
+  "good": "#009E73",
+  "neutral": "#E69F00",
+  "bad": "#D55E00",
+  "maximum": "#D55E00",
+  "center": "#F7F7F7",
+  "minimum": "#0072B2",
+  "textClasses": {
+    "callout": { "fontSize": 30, "fontFace": "Segoe UI Semibold", "color": "#1F2933" },
+    "title":   { "fontSize": 13, "fontFace": "Segoe UI Semibold", "color": "#1F2933" },
+    "header":  { "fontSize": 12, "fontFace": "Segoe UI Semibold", "color": "#1F2933" },
+    "label":   { "fontSize": 10, "fontFace": "Segoe UI", "color": "#52606D" }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "show": true, "color": { "solid": { "color": "#FFFFFF" } } }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#E4E7EB" } }, "radius": 6 }],
+        "dropShadow": [{ "show": false }]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#F5F7FA" } }, "transparency": 0 }]
+      }
+    }
+  }
+}
