@@ -1,0 +1,3 @@
+mean_fit_time,std_fit_time,mean_score_time,std_score_time,param_model__fit_intercept,params,split0_test_MAE_hours,mean_test_MAE_hours,std_test_MAE_hours,rank_test_MAE_hours,split0_test_RMSE_hours,mean_test_RMSE_hours,std_test_RMSE_hours,rank_test_RMSE_hours
+11.554572105407715,0.0,1.0640900135040283,0.0,True,{'model__fit_intercept': True},-28.9446445569262,-28.9446445569262,0.0,2,-62.42906697523866,-62.42906697523866,0.0,2
+9.688336849212646,0.0,1.0055341720581055,0.0,False,{'model__fit_intercept': False},-22.745871100988875,-22.745871100988875,0.0,1,-58.10340191167,-58.10340191167,0.0,1

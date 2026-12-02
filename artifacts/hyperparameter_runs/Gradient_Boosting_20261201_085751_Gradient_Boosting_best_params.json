@@ -1,0 +1,7 @@
+{
+  "model__min_samples_leaf": 50,
+  "model__max_leaf_nodes": 127,
+  "model__max_iter": 100,
+  "model__learning_rate": 0.03,
+  "model__l2_regularization": 1
+}
